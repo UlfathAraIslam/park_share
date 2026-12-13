@@ -3,3 +3,5 @@ Django==6.1.4
 python-dotenv==1.2.4
 sqlparse==0.6.1
 psycopg2=2.9.13
+psycopg[binary]==3.3.10
+Pillow==13.0.0
