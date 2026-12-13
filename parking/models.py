@@ -23,6 +23,8 @@ class ParkingSpace(models.Model):
     is_active = models.BooleanField(default=True)
 
     created_at = models.DateTimeField(auto_now_add=True)
+    
+    available_spaces = models.PositiveIntegerField(default=1)
 
     def __str__(self):
         return self.title
