@@ -1,8 +1,8 @@
 from django.urls import path
-from . import views
+from .views import HomeView, ParkingListView, AddParkingView
 
 urlpatterns = [
-    path('', views.home, name='home'),
-    path('parking/', views.parking_list, name='parking_list'),
-    path('parking/add/', views.add_parking, name='add_parking'),
+    path('', HomeView.as_view(), name='home'),
+    path('parking/', ParkingListView.as_view(), name='parking_list'),
+    path('parking/add/', AddParkingView.as_view(), name='add_parking'),
 ]

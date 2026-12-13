@@ -41,7 +41,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     
-    # Your apps
+    # Custom apps
     'accounts',
     'parking',
     'bookings',
