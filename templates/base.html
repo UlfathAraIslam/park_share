@@ -1,0 +1,198 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Park Share | Find Your Parking Space{% endblock %}</title>
+
+    <meta name="description" content="Find convenient and affordable private parking spaces with Park Share.">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="header">
+        <nav class="navbar container">
+
+            <!-- Logo -->
+            <a href="{% url 'home' %}" class="logo">
+                <i class="fa-solid fa-square-parking"></i>
+                <span>Park<span class="logo-highlight">Share</span></span>
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- Navigation Links -->
+            <div class="nav-menu" id="navMenu">
+
+                <ul class="nav-links">
+                    <li>
+                        <a href="{% url 'home' %}">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'parking_list' %}">Find Parking</a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'add_parking' %}">List Your Space</a>
+                    </li>
+
+                    {% if user.is_authenticated %}
+                        <li>
+                            <a href="{% url 'my_bookings' %}">My Bookings</a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'my_parking' %}">My Parking</a>
+                        </li>
+                    {% endif %}
+                </ul>
+
+                <!-- Authentication Links -->
+                <div class="nav-auth">
+
+                    {% if user.is_authenticated %}
+
+                        <span class="welcome-user">
+                            <i class="fa-regular fa-user"></i>
+                            {{ user.username }}
+                        </span>
+
+                        <form action="{% url 'logout' %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline">
+                                Logout
+                            </button>
+                        </form>
+
+                    {% else %}
+
+                        <a href="{% url 'login' %}" class="login-link">
+                            Login
+                        </a>
+
+                        <a href="{% url 'register' %}" class="btn btn-primary">
+                            Get Started
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- ================= DJANGO MESSAGES ================= -->
+
+    {% if messages %}
+        <div class="container messages-container">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    <span>{{ message }}</span>
+                    <button type="button"
+                            class="alert-close"
+                            onclick="this.parentElement.remove()"
+                            aria-label="Close message">
+                        &times;
+                    </button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        {% block content %}
+
+        {% endblock %}
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+
+                <a href="{% url 'home' %}" class="logo footer-logo">
+                    <i class="fa-solid fa-square-parking"></i>
+                    <span>Park<span class="logo-highlight">Share</span></span>
+                </a>
+
+                <p>
+                    Making parking easier by connecting
+                    private landowners with drivers.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>Quick Links</h4>
+
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'parking_list' %}">Find Parking</a>
+                <a href="{% url 'add_parking' %}">List Your Space</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>About</h4>
+
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; {% now "Y" %} Park Share.
+                All rights reserved.
+            </p>
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="{% static 'js/script.js' %}"></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

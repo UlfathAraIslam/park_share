@@ -1,0 +1,23 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home | Park Share{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="container">
+        <h1>Find Your Parking. Share Your Space.</h1>
+
+        <p>
+            Discover convenient and affordable parking
+            spaces near your destination.
+        </p>
+
+        <a href="{% url 'parking_list' %}" class="btn btn-primary">
+            Find Parking
+        </a>
+    </div>
+</section>
+
+{% endblock %}
